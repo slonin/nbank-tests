@@ -14,7 +14,7 @@
           "name": "positive",
           "item": [
             {
-              "name": "Transfer 0.1",
+              "name": "Transfer 0.01",
               "request": {
                 "method": "POST",
                 "header": [
@@ -25,7 +25,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"senderAccountId\": 2,\n  \"receiverAccountId\": 1,\n  \"amount\": 0.1\n}",
+                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 0.01\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -49,7 +49,7 @@
               },
               "response": [
                 {
-                  "name": "Transfer 0.1",
+                  "name": "Transfer 0.01",
                   "originalRequest": {
                     "method": "POST",
                     "header": [
@@ -60,7 +60,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n  \"senderAccountId\": 2,\n  \"receiverAccountId\": 1,\n  \"amount\": 0.1\n}",
+                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 0.01\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -132,7 +132,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:53:17 GMT"
+                      "value": "Sun, 13 Dec 2026 15:06:52 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -144,7 +144,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"amount\": 0.1,\n  \"message\": \"Transfer successful\",\n  \"senderAccountId\": 2,\n  \"receiverAccountId\": 1\n}"
+                  "body": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 0.01,\n  \"message\": \"Transfer successful\"\n}"
                 }
               ]
             },
@@ -160,7 +160,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 2,\n    \"amount\": 10000\n}",
+                  "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 3,\n    \"amount\": 10000\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -195,7 +195,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 2,\n    \"amount\": 10000\n}",
+                      "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 3,\n    \"amount\": 10000\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -267,7 +267,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sat, 12 Dec 2026 15:52:13 GMT"
+                      "value": "Sun, 13 Dec 2026 15:07:12 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -279,142 +279,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"amount\": 10000,\n  \"message\": \"Transfer successful\",\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2\n}"
-                }
-              ]
-            },
-            {
-              "name": "Transfer entire available balance",
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 2,\n    \"amount\": 4000\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "http://localhost:4111/api/v1/accounts/transfer",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "4111",
-                  "path": [
-                    "api",
-                    "v1",
-                    "accounts",
-                    "transfer"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "Transfer entire available balance",
-                  "originalRequest": {
-                    "method": "POST",
-                    "header": [
-                      {
-                        "key": "Authorization",
-                        "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
-                      }
-                    ],
-                    "body": {
-                      "mode": "raw",
-                      "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 2,\n    \"amount\": 4000\n}",
-                      "options": {
-                        "raw": {
-                          "language": "json"
-                        }
-                      }
-                    },
-                    "url": {
-                      "raw": "http://localhost:4111/api/v1/accounts/transfer",
-                      "protocol": "http",
-                      "host": [
-                        "localhost"
-                      ],
-                      "port": "4111",
-                      "path": [
-                        "api",
-                        "v1",
-                        "accounts",
-                        "transfer"
-                      ]
-                    }
-                  },
-                  "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
-                  "header": [
-                    {
-                      "key": "Vary",
-                      "value": "Origin"
-                    },
-                    {
-                      "key": "Vary",
-                      "value": "Access-Control-Request-Method"
-                    },
-                    {
-                      "key": "Vary",
-                      "value": "Access-Control-Request-Headers"
-                    },
-                    {
-                      "key": "X-Content-Type-Options",
-                      "value": "nosniff"
-                    },
-                    {
-                      "key": "X-XSS-Protection",
-                      "value": "0"
-                    },
-                    {
-                      "key": "Cache-Control",
-                      "value": "no-cache, no-store, max-age=0, must-revalidate"
-                    },
-                    {
-                      "key": "Pragma",
-                      "value": "no-cache"
-                    },
-                    {
-                      "key": "Expires",
-                      "value": "0"
-                    },
-                    {
-                      "key": "X-Frame-Options",
-                      "value": "DENY"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json"
-                    },
-                    {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:52:46 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n  \"amount\": 4000,\n  \"message\": \"Transfer successful\",\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2\n}"
+                  "body": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 10000,\n  \"message\": \"Transfer successful\"\n}"
                 }
               ]
             },
@@ -430,7 +295,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 3,\n    \"amount\": 1000\n}",
+                  "raw": "{\n    \"senderAccountId\": 3,\n    \"receiverAccountId\": 2,\n    \"amount\": 1000\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -465,7 +330,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n    \"senderAccountId\": 1,\n    \"receiverAccountId\": 3,\n    \"amount\": 1000\n}",
+                      "raw": "{\n    \"senderAccountId\": 3,\n    \"receiverAccountId\": 2,\n    \"amount\": 1000\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -537,7 +402,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 10:42:32 GMT"
+                      "value": "Sun, 13 Dec 2026 15:09:26 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -549,7 +414,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"amount\": 1000,\n  \"message\": \"Transfer successful\",\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3\n}"
+                  "body": "{\n  \"senderAccountId\": 3,\n  \"receiverAccountId\": 2,\n  \"amount\": 1000,\n  \"message\": \"Transfer successful\"\n}"
                 }
               ]
             }
@@ -570,7 +435,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": 10000.01\n}",
+                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 10000.01\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -590,8 +455,7 @@
                     "accounts",
                     "transfer"
                   ]
-                },
-                "description": "Запрос на трансфер больше 10000 должен возвращать ошибку"
+                }
               },
               "response": [
                 {
@@ -606,7 +470,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": 10000.01\n}",
+                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 10000.01\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -628,9 +492,9 @@
                       ]
                     }
                   },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "status": "",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -670,27 +534,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "35"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:24:55 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:05:18 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"amount\": 10000.01,\n  \"message\": \"Transfer successful\",\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2\n}"
+                  "body": "Transfer amount cannot exceed 10000"
                 }
               ]
             },
@@ -706,7 +566,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": 10000\n}",
+                  "raw": "{\n  \"senderAccountId\": 3,\n  \"receiverAccountId\": 1,\n  \"amount\": 9500\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -741,7 +601,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": 10000\n}",
+                      "raw": "{\n  \"senderAccountId\": 3,\n  \"receiverAccountId\": 1,\n  \"amount\": 9500\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -813,7 +673,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:28:46 GMT"
+                      "value": "Sun, 13 Dec 2026 15:11:05 GMT"
                     },
                     {
                       "key": "Connection",
@@ -826,7 +686,7 @@
               ]
             },
             {
-              "name": "Transfer -1",
+              "name": "Transfer -0.01",
               "request": {
                 "method": "POST",
                 "header": [
@@ -837,7 +697,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": -1\n}",
+                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": -0.01\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -861,7 +721,7 @@
               },
               "response": [
                 {
-                  "name": "Transfer -1",
+                  "name": "Transfer -0.01",
                   "originalRequest": {
                     "method": "POST",
                     "header": [
@@ -872,7 +732,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": -1\n}",
+                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": -0.01\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -940,11 +800,11 @@
                     },
                     {
                       "key": "Content-Length",
-                      "value": "56"
+                      "value": "37"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 10:38:44 GMT"
+                      "value": "Sun, 13 Dec 2026 15:11:46 GMT"
                     },
                     {
                       "key": "Connection",
@@ -952,7 +812,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "Invalid transfer: insufficient funds or invalid accounts"
+                  "body": "Transfer amount must be at least 0.01"
                 }
               ]
             },
@@ -968,7 +828,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": 0\n}",
+                  "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1003,7 +863,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 2,\n  \"amount\": 0\n}",
+                      "raw": "{\n  \"senderAccountId\": 1,\n  \"receiverAccountId\": 3,\n  \"amount\": 0\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -1071,11 +931,11 @@
                     },
                     {
                       "key": "Content-Length",
-                      "value": "56"
+                      "value": "37"
                     },
                     {
                       "key": "Date",
-                      "value": "Sat, 12 Dec 2026 15:58:42 GMT"
+                      "value": "Sun, 13 Dec 2026 15:12:12 GMT"
                     },
                     {
                       "key": "Connection",
@@ -1083,7 +943,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "Invalid transfer: insufficient funds or invalid accounts"
+                  "body": "Transfer amount must be at least 0.01"
                 }
               ]
             }
@@ -1216,7 +1076,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sat, 12 Dec 2026 14:59:50 GMT"
+                      "value": "Sun, 13 Dec 2026 14:49:01 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -1228,47 +1088,10 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"id\": 1,\n  \"accountNumber\": \"ACC1\",\n  \"balance\": 5001,\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"amount\": 1,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 2,\n      \"amount\": 5000,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n      \"relatedAccountId\": 1\n    }\n  ]\n}"
-                }
-              ]
-            },
-            {
-              "name": "Deposit 0.1",
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"id\": 1,\n    \"balance\": 0.1\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
+                  "body": "{\n  \"id\": 1,\n  \"accountNumber\": \"ACC1\",\n  \"balance\": 5000.01,\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"amount\": 0.01,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 14:48:41 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 2,\n      \"amount\": 5000,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 14:49:01 UTC 2026\",\n      \"relatedAccountId\": 1\n    }\n  ]\n}"
                 },
-                "url": {
-                  "raw": "http://localhost:4111/api/v1/accounts/deposit",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "4111",
-                  "path": [
-                    "api",
-                    "v1",
-                    "accounts",
-                    "deposit"
-                  ]
-                }
-              },
-              "response": [
                 {
-                  "name": "Deposit 0.1",
+                  "name": "Deposit 5000",
                   "originalRequest": {
                     "method": "POST",
                     "header": [
@@ -1279,7 +1102,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n    \"id\": 1,\n    \"balance\": 0.1\n}",
+                      "raw": "{\n    \"id\": 1,\n    \"balance\": 5000\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -1351,7 +1174,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:16:43 GMT"
+                      "value": "Sun, 13 Dec 2026 15:03:43 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -1363,7 +1186,142 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"id\": 1,\n  \"accountNumber\": \"ACC1\",\n  \"balance\": 9002.1,\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"amount\": 1,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 13,\n      \"amount\": 0.1,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 2,\n      \"amount\": 5000,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 3,\n      \"amount\": 5001,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 11,\n      \"amount\": 1000,\n      \"type\": \"TRANSFER_OUT\",\n      \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n      \"relatedAccountId\": 3\n    },\n    {\n      \"id\": 9,\n      \"amount\": 10001,\n      \"type\": \"TRANSFER_IN\",\n      \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n      \"relatedAccountId\": 2\n    },\n    {\n      \"id\": 4,\n      \"amount\": 1,\n      \"type\": \"TRANSFER_OUT\",\n      \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n      \"relatedAccountId\": 2\n    },\n    {\n      \"id\": 6,\n      \"amount\": 10000,\n      \"type\": \"TRANSFER_OUT\",\n      \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n      \"relatedAccountId\": 2\n    }\n  ]\n}"
+                  "body": "{\n  \"id\": 1,\n  \"accountNumber\": \"ACC1\",\n  \"balance\": 10000.01,\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"amount\": 0.01,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 14:48:41 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 2,\n      \"amount\": 5000,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 14:49:01 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 3,\n      \"amount\": 5000,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 15:03:43 UTC 2026\",\n      \"relatedAccountId\": 1\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Deposit 0.01",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"id\": 1,\n    \"balance\": 0.01\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4111/api/v1/accounts/deposit",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4111",
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts",
+                    "deposit"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Deposit 0.01",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"id\": 1,\n    \"balance\": 0.01\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:4111/api/v1/accounts/deposit",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "4111",
+                      "path": [
+                        "api",
+                        "v1",
+                        "accounts",
+                        "deposit"
+                      ]
+                    }
+                  },
+                  "status": "",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Vary",
+                      "value": "Origin"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Access-Control-Request-Method"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Access-Control-Request-Headers"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "0"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, no-store, max-age=0, must-revalidate"
+                    },
+                    {
+                      "key": "Pragma",
+                      "value": "no-cache"
+                    },
+                    {
+                      "key": "Expires",
+                      "value": "0"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Transfer-Encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 13 Dec 2026 14:48:41 GMT"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=60"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"accountNumber\": \"ACC1\",\n  \"balance\": 0.01,\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"amount\": 0.01,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 14:48:41 UTC 2026\",\n      \"relatedAccountId\": 1\n    }\n  ]\n}"
                 }
               ]
             }
@@ -1487,11 +1445,11 @@
                     },
                     {
                       "key": "Content-Length",
-                      "value": "25"
+                      "value": "36"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:17:07 GMT"
+                      "value": "Sun, 13 Dec 2026 14:49:39 GMT"
                     },
                     {
                       "key": "Connection",
@@ -1499,12 +1457,12 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "Invalid account or amount"
+                  "body": "Deposit amount must be at least 0.01"
                 }
               ]
             },
             {
-              "name": "Deposit -0.1",
+              "name": "Deposit -0.01",
               "request": {
                 "method": "POST",
                 "header": [
@@ -1515,7 +1473,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"id\": 1,\n    \"balance\": -0.1\n}",
+                  "raw": "{\n    \"id\": 1,\n    \"balance\": -0.01\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1539,7 +1497,7 @@
               },
               "response": [
                 {
-                  "name": "Deposit -0.1",
+                  "name": "Deposit -0.01",
                   "originalRequest": {
                     "method": "POST",
                     "header": [
@@ -1550,7 +1508,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n    \"id\": 1,\n    \"balance\": -0.1\n}",
+                      "raw": "{\n    \"id\": 1,\n    \"balance\": -0.01\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -1618,11 +1576,11 @@
                     },
                     {
                       "key": "Content-Length",
-                      "value": "25"
+                      "value": "36"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:17:23 GMT"
+                      "value": "Sun, 13 Dec 2026 14:50:26 GMT"
                     },
                     {
                       "key": "Connection",
@@ -1630,7 +1588,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "Invalid account or amount"
+                  "body": "Deposit amount must be at least 0.01"
                 }
               ]
             },
@@ -1753,7 +1711,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:17:37 GMT"
+                      "value": "Sun, 13 Dec 2026 14:50:54 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -1781,7 +1739,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"id\": 3,\n    \"balance\": 5000\n}",
+                  "raw": "{\n    \"id\": 2,\n    \"balance\": 5000\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1816,7 +1774,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n    \"id\": 3,\n    \"balance\": 5000\n}",
+                      "raw": "{\n    \"id\": 2,\n    \"balance\": 5000\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -1888,7 +1846,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:18:14 GMT"
+                      "value": "Sun, 13 Dec 2026 14:53:31 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -1974,8 +1932,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -2015,27 +1973,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "33"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 11:18:27 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 14:51:45 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"id\": 1,\n  \"accountNumber\": \"ACC1\",\n  \"balance\": 14002.11,\n  \"transactions\": [\n    {\n      \"id\": 14,\n      \"amount\": 5000.01,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 1,\n      \"amount\": 1,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 13,\n      \"amount\": 0.1,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 2,\n      \"amount\": 5000,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 3,\n      \"amount\": 5001,\n      \"type\": \"DEPOSIT\",\n      \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n      \"relatedAccountId\": 1\n    },\n    {\n      \"id\": 11,\n      \"amount\": 1000,\n      \"type\": \"TRANSFER_OUT\",\n      \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n      \"relatedAccountId\": 3\n    },\n    {\n      \"id\": 9,\n      \"amount\": 10001,\n      \"type\": \"TRANSFER_IN\",\n      \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n      \"relatedAccountId\": 2\n    },\n    {\n      \"id\": 4,\n      \"amount\": 1,\n      \"type\": \"TRANSFER_OUT\",\n      \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n      \"relatedAccountId\": 2\n    },\n    {\n      \"id\": 6,\n      \"amount\": 10000,\n      \"type\": \"TRANSFER_OUT\",\n      \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n      \"relatedAccountId\": 2\n    }\n  ]\n}"
+                  "body": "Deposit amount cannot exceed 5000"
                 }
               ]
             }
@@ -2115,7 +2069,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"username\": \"evgeniia1993\",\n    \"password\": \"Evgeniia1993@\",\n    \"role\": \"USER\"\n}",
+              "raw": "{\n    \"username\": \"daniil1993\",\n    \"password\": \"Daniil1993@\",\n    \"role\": \"USER\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2137,7 +2091,212 @@
               ]
             }
           },
-          "response": []
+          "response": [
+            {
+              "name": "Create user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "\tBasic YWRtaW46YWRtaW4="
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"username\": \"daniil1993\",\n    \"password\": \"Daniil1993@\",\n    \"role\": \"USER\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4111/api/v1/admin/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4111",
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "users"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 14:46:08 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"username\": \"daniil1993\",\n  \"password\": \"$2a$10$2xvO75.60NbpDQ8jsFvtReRCqkT21YYUt54EosTeC9op1QxcckjBW\",\n  \"name\": null,\n  \"role\": \"USER\",\n  \"accounts\": []\n}"
+            },
+            {
+              "name": "Create user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "\tBasic YWRtaW46YWRtaW4="
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"username\": \"evgeniia1993\",\n    \"password\": \"Evgeniia1993@\",\n    \"role\": \"USER\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4111/api/v1/admin/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4111",
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "users"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Basic ZXZnZW5paWExOTkzOkV2Z2VuaWlhMTk5M0A="
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 14:46:34 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 2,\n  \"username\": \"evgeniia1993\",\n  \"password\": \"$2a$10$jt/Kh5WAcGm4JD6vFs6Lj.K.qF2hhSPXKS5.gtSfzcjNPOugWCE3S\",\n  \"name\": null,\n  \"role\": \"USER\",\n  \"accounts\": []\n}"
+            }
+          ]
         },
         {
           "name": "Auth user",
@@ -2262,141 +2421,6 @@
                       ]
                     }
                   },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
-                  "header": [
-                    {
-                      "key": "Vary",
-                      "value": "Origin"
-                    },
-                    {
-                      "key": "Vary",
-                      "value": "Access-Control-Request-Method"
-                    },
-                    {
-                      "key": "Vary",
-                      "value": "Access-Control-Request-Headers"
-                    },
-                    {
-                      "key": "X-Content-Type-Options",
-                      "value": "nosniff"
-                    },
-                    {
-                      "key": "X-XSS-Protection",
-                      "value": "0"
-                    },
-                    {
-                      "key": "Cache-Control",
-                      "value": "no-cache, no-store, max-age=0, must-revalidate"
-                    },
-                    {
-                      "key": "Pragma",
-                      "value": "no-cache"
-                    },
-                    {
-                      "key": "Expires",
-                      "value": "0"
-                    },
-                    {
-                      "key": "X-Frame-Options",
-                      "value": "DENY"
-                    },
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json"
-                    },
-                    {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
-                    },
-                    {
-                      "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:09:47 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"Daniil Daniil\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
-                }
-              ]
-            },
-            {
-              "name": "Change with two separated Cyrillic words",
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"даниил даниил\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "http://localhost:4111/api/v1/customer/profile",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "4111",
-                  "path": [
-                    "api",
-                    "v1",
-                    "customer",
-                    "profile"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "Change with two separated Cyrillic words",
-                  "originalRequest": {
-                    "method": "PUT",
-                    "header": [
-                      {
-                        "key": "Authorization",
-                        "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
-                      }
-                    ],
-                    "body": {
-                      "mode": "raw",
-                      "raw": "{\n  \"name\": \"даниил даниил\"\n}",
-                      "options": {
-                        "raw": {
-                          "language": "json"
-                        }
-                      }
-                    },
-                    "url": {
-                      "raw": "http://localhost:4111/api/v1/customer/profile",
-                      "protocol": "http",
-                      "host": [
-                        "localhost"
-                      ],
-                      "port": "4111",
-                      "path": [
-                        "api",
-                        "v1",
-                        "customer",
-                        "profile"
-                      ]
-                    }
-                  },
                   "status": "",
                   "code": 200,
                   "_postman_previewlanguage": "json",
@@ -2447,7 +2471,7 @@
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:38:09 GMT"
+                      "value": "Sun, 13 Dec 2026 15:12:45 GMT"
                     },
                     {
                       "key": "Keep-Alive",
@@ -2459,7 +2483,139 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"даниил даниил\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$2xvO75.60NbpDQ8jsFvtReRCqkT21YYUt54EosTeC9op1QxcckjBW\",\n    \"name\": \"Daniil Daniil\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 3,\n        \"accountNumber\": \"ACC3\",\n        \"balance\": 9000.01,\n        \"transactions\": [\n          {\n            \"id\": 8,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 15:09:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 15:07:12 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 5,\n            \"amount\": 0.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 15:06:52 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      },\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0,\n        \"transactions\": [\n          {\n            \"id\": 1,\n            \"amount\": 0.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 14:48:41 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 15:07:12 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 14:49:01 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 15:03:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 4,\n            \"amount\": 0.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 15:06:52 UTC 2026\",\n            \"relatedAccountId\": 3\n          }\n        ]\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Change with two separated Cyrillic words",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"даниил даниил\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4111/api/v1/customer/profile",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4111",
+                  "path": [
+                    "api",
+                    "v1",
+                    "customer",
+                    "profile"
+                  ]
+                },
+                "description": "В требованиях не указан какой язык допустим для имени"
+              },
+              "response": [
+                {
+                  "name": "Change with two separated Cyrillic words",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA=="
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"даниил даниил\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:4111/api/v1/customer/profile",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "4111",
+                      "path": [
+                        "api",
+                        "v1",
+                        "customer",
+                        "profile"
+                      ]
+                    }
+                  },
+                  "status": "",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Vary",
+                      "value": "Origin"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Access-Control-Request-Method"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Access-Control-Request-Headers"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "0"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, no-store, max-age=0, must-revalidate"
+                    },
+                    {
+                      "key": "Pragma",
+                      "value": "no-cache"
+                    },
+                    {
+                      "key": "Expires",
+                      "value": "0"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "text/plain;charset=UTF-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "45"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Sun, 13 Dec 2026 15:14:42 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             }
@@ -2500,8 +2656,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на одно слово должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -2539,8 +2694,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -2580,27 +2735,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:11:11 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:15:48 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"Daniil\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -2636,8 +2787,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на два слова разделенные двумя пробелами должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -2675,8 +2825,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -2716,27 +2866,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:34:27 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:16:21 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"Daniil  Daniil\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -2772,8 +2918,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на строку с пробелом в начале должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -2811,8 +2956,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -2852,27 +2997,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:35:33 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:16:36 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \" Daniil Daniil\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -2908,8 +3049,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на строку с пробелом в конце должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -2947,8 +3087,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -2988,27 +3128,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:36:24 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:16:47 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"Daniil Daniil \",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -3044,8 +3180,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на три слова должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -3083,8 +3218,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -3124,27 +3259,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:15:57 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:16:59 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"Daniil Daniil Daniil\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -3180,8 +3311,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на пустую строку должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -3219,8 +3349,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -3260,27 +3390,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:24:21 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:17:13 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -3316,8 +3442,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на строку с только одним пробелом должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -3355,8 +3480,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -3396,27 +3521,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:27:10 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:17:27 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \" \",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -3452,8 +3573,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на строку с числами должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -3491,8 +3611,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -3532,27 +3652,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:25:18 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:17:50 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"Daniil 123\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             },
@@ -3588,8 +3704,7 @@
                     "customer",
                     "profile"
                   ]
-                },
-                "description": "Попытка изменить имя пользователя на строку с символами должна отклоняться сервером"
+                }
               },
               "response": [
                 {
@@ -3627,8 +3742,8 @@
                     }
                   },
                   "status": "",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
                   "header": [
                     {
                       "key": "Vary",
@@ -3668,27 +3783,23 @@
                     },
                     {
                       "key": "Content-Type",
-                      "value": "application/json"
+                      "value": "text/plain;charset=UTF-8"
                     },
                     {
-                      "key": "Transfer-Encoding",
-                      "value": "chunked"
+                      "key": "Content-Length",
+                      "value": "45"
                     },
                     {
                       "key": "Date",
-                      "value": "Sun, 13 Dec 2026 12:32:55 GMT"
-                    },
-                    {
-                      "key": "Keep-Alive",
-                      "value": "timeout=60"
+                      "value": "Sun, 13 Dec 2026 15:18:11 GMT"
                     },
                     {
                       "key": "Connection",
-                      "value": "keep-alive"
+                      "value": "close"
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"message\": \"Profile updated successfully\",\n  \"customer\": {\n    \"id\": 1,\n    \"username\": \"daniil1993\",\n    \"password\": \"$2a$10$QHjGa8k0HS0YY0ZLoZ/oE.xUTeQEgUCCGUw7Ht87R1eefxhxpVGI.\",\n    \"name\": \"Daniil !@#$%^&*(,.)\",\n    \"role\": \"USER\",\n    \"accounts\": [\n      {\n        \"id\": 1,\n        \"accountNumber\": \"ACC1\",\n        \"balance\": 0.1,\n        \"transactions\": [\n          {\n            \"id\": 19,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 15,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 1,\n            \"amount\": 1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:19 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 2,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 14:59:50 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 9,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 32,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 4,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 29,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 25,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 23,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 27,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 14,\n            \"amount\": 5000.01,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:18:27 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 13,\n            \"amount\": 0.1,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sun Dec 13 11:16:43 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 17,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 3,\n            \"amount\": 5001,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 15:00:53 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 11,\n            \"amount\": 1000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 10:42:32 UTC 2026\",\n            \"relatedAccountId\": 3\n          },\n          {\n            \"id\": 6,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 21,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 2\n          }\n        ]\n      },\n      {\n        \"id\": 2,\n        \"accountNumber\": \"ACC2\",\n        \"balance\": 19002.010000000006,\n        \"transactions\": [\n          {\n            \"id\": 22,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:10 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 28,\n            \"amount\": 1e-12,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:25 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 18,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:45:26 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 31,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sun Dec 13 11:53:17 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 10,\n            \"amount\": 5000,\n            \"type\": \"DEPOSIT\",\n            \"timestamp\": \"Sat Dec 12 16:09:19 UTC 2026\",\n            \"relatedAccountId\": 2\n          },\n          {\n            \"id\": 5,\n            \"amount\": 1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:42:49 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 8,\n            \"amount\": 10001,\n            \"type\": \"TRANSFER_OUT\",\n            \"timestamp\": \"Sat Dec 12 15:54:34 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 20,\n            \"amount\": 0.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:50:16 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 24,\n            \"amount\": 0.7,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:31 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 7,\n            \"amount\": 10000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sat Dec 12 15:52:13 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 26,\n            \"amount\": 1.1,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:51:58 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 16,\n            \"amount\": 10000.01,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:24:55 UTC 2026\",\n            \"relatedAccountId\": 1\n          },\n          {\n            \"id\": 30,\n            \"amount\": 4000,\n            \"type\": \"TRANSFER_IN\",\n            \"timestamp\": \"Sun Dec 13 11:52:46 UTC 2026\",\n            \"relatedAccountId\": 1\n          }\n        ]\n      }\n    ]\n  }\n}"
+                  "body": "Name must contain two words with letters only"
                 }
               ]
             }
