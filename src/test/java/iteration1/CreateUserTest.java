@@ -12,8 +12,10 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.hamcrest.Matchers;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 import static io.restassured.RestAssured.given;
@@ -34,8 +36,8 @@ public class CreateUserTest {
                 .header("Authorization", "Basic YWRtaW46YWRtaW4=")
                 .body("""
                         {
-                          "username": "kate200011",
-                          "password": "Kate2000#!",
+                          "username": "kate100",
+                          "password": "Kate1000$!",
                           "role": "USER"
                         }
                         """)
@@ -43,9 +45,20 @@ public class CreateUserTest {
                 .then()
                 .assertThat()
                 .statusCode(HttpStatus.SC_CREATED)
-                .body("username", Matchers.equalTo("kate200011"))
-                .body("password", Matchers.not(Matchers.equalTo("Kate2000#!")))
+                .body("username", Matchers.equalTo("kate100"))
+                .body("password", Matchers.not(Matchers.equalTo("Kate1000$!")))
                 .body("role", Matchers.equalTo("USER"));
+
+        given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .auth()
+                .preemptive()
+                .basic("admin", "admin")
+                .get("http://localhost:4111/api/v1/admin/users")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body("username", Matchers.hasItem("kate100"));
     }
 
     public static Stream<Arguments> userInvalidData() {
@@ -70,6 +83,17 @@ public class CreateUserTest {
                           "role": "%s"
                         }
                         """, username, password, role);
+        List<Map<String, Object>> users = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .auth()
+                .preemptive()
+                .basic("admin", "admin")
+                .get("http://localhost:4111/api/v1/admin/users")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .extract()
+                .path("$");
 
         given()
                 .contentType(ContentType.JSON)
@@ -80,6 +104,21 @@ public class CreateUserTest {
                 .then()
                 .assertThat()
                 .statusCode(HttpStatus.SC_BAD_REQUEST)
-                .body(errorKey, Matchers.equalTo(errorValue));
+                .body(errorKey, Matchers.contains(errorValue));
+
+        List<Map<String, Object>> usersAfterCreateNewUser = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .auth()
+                .preemptive()
+                .basic("admin", "admin")
+                .get("http://localhost:4111/api/v1/admin/users")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .extract()
+                .path("$");
+
+        assertEquals(users.size(), usersAfterCreateNewUser.size());
+
     }
 }

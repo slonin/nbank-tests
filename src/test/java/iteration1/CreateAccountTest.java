@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.hasItem;
 
 public class CreateAccountTest {
     @BeforeAll
@@ -29,8 +30,8 @@ public class CreateAccountTest {
                 .header("Authorization", "Basic YWRtaW46YWRtaW4=")
                 .body("""
                         {
-                          "username": "kate2000111",
-                          "password": "Kate2000#",
+                          "username": "kate20133",
+                          "password": "Kate2050#133",
                           "role": "USER"
                         }
                         """)
@@ -45,8 +46,8 @@ public class CreateAccountTest {
                 .accept(ContentType.JSON)
                 .body("""
                         {
-                          "username": "kate2000111",
-                          "password": "Kate2000#"
+                          "username": "kate20133",
+                          "password": "Kate2050#133"
                         }
                         """)
                 .post("http://localhost:4111/api/v1/auth/login")
@@ -57,16 +58,26 @@ public class CreateAccountTest {
                 .header("Authorization");
 
         // создаем аккаунт(счет)
-        given()
+        int expectedId = given()
                 .header("Authorization", userAuthHeader)
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
                 .post("http://localhost:4111/api/v1/accounts")
                 .then()
                 .assertThat()
-                .statusCode(HttpStatus.SC_CREATED);
+                .statusCode(HttpStatus.SC_CREATED)
+                .extract()
+                .path("id");
 
         // запросить все аккаунты пользователя и проверить, что наш аккаунт там
-
+        given()
+                .header("Authorization", userAuthHeader)
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .get("http://localhost:4111/api/v1/customer/accounts")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.SC_OK)
+                .body("id", hasItem(expectedId));
     }
 }

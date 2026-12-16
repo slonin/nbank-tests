@@ -14,6 +14,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import static io.restassured.RestAssured.given;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class DepositMoneyTest {
     @ParameterizedTest
@@ -64,6 +65,16 @@ public class DepositMoneyTest {
     @ParameterizedTest
     @MethodSource("depositInvalidData")
     public void userCannotDepositInvalidAmountTest(double value, String errorText) {
+        float currentMoney = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA==")
+                .get("http://localhost:4111/api/v1/customer/accounts")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .extract()
+                .path("find { it.id == 1 }.balance");
+
         given()
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
@@ -77,6 +88,19 @@ public class DepositMoneyTest {
                 .then()
                 .statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(Matchers.equalTo(errorText));
+
+        float currentMoneyAfterDeposit = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA==")
+                .get("http://localhost:4111/api/v1/customer/accounts")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .extract()
+                .path("find { it.id == 1 }.balance");
+
+
+        assertEquals(currentMoney, currentMoneyAfterDeposit);
     }
 
     @ParameterizedTest
@@ -103,7 +127,7 @@ public class DepositMoneyTest {
                 .accept(ContentType.JSON)
                 .header("Authorization", "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA==")
                 .body("""
-                                                {  "id": 10,
+                                                {  "id": 1000,
                                                       "balance": 1000
                                                 }
                         """)
@@ -111,16 +135,39 @@ public class DepositMoneyTest {
                 .then()
                 .statusCode(HttpStatus.SC_FORBIDDEN)
                 .body(Matchers.equalTo("Unauthorized access to account"));
+
+        var nonExistingAccount = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA==")
+                .get("http://localhost:4111/api/v1/customer/accounts")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .extract().path("find {it.id == 1000}");
+
+        //  Проверяем, что счёт с указанным ID не был создан
+        assertNull(nonExistingAccount);
     }
 
     @Test
     public void userCannotDepositToAnotherUsersAccount() {
+        float anotherUserBalanceBeforeDeposit = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .auth()
+                .preemptive()
+                .basic("admin", "admin")
+                .get("http://localhost:4111/api/v1/admin/users")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .extract().path("find {it.id == 10}.accounts[0].balance");
+
         given()
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
                 .header("Authorization", "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA==")
                 .body("""
-                                                {  "id": 2,
+                                                {  "id": 9,
                                                       "balance": 1000
                                                 }
                         """)
@@ -128,5 +175,18 @@ public class DepositMoneyTest {
                 .then()
                 .statusCode(HttpStatus.SC_FORBIDDEN)
                 .body(Matchers.equalTo("Unauthorized access to account"));
+
+        float anotherUserBalanceAfterDeposit = given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .auth()
+                .preemptive()
+                .basic("admin", "admin")
+                .get("http://localhost:4111/api/v1/admin/users")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .extract().path("find {it.id == 10}.accounts[0].balance");
+
+        assertEquals(anotherUserBalanceBeforeDeposit, anotherUserBalanceAfterDeposit);
     }
 }

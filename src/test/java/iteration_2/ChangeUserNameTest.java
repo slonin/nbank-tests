@@ -42,6 +42,15 @@ public class ChangeUserNameTest {
                 .statusCode(HttpStatus.SC_OK)
                 .body("message", Matchers.equalTo("Profile updated successfully"))
                 .body("customer.name", Matchers.equalTo("Daniil Daniil"));
+
+        given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA==")
+                .get("http://localhost:4111/api/v1/customer/profile")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body("name", Matchers.equalTo("Daniil Daniil"));
     }
 
     static String errorText = "Name must contain two words with letters only";
@@ -77,5 +86,14 @@ public class ChangeUserNameTest {
                 .then()
                 .statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(Matchers.equalTo(errorText));
+
+        given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Basic ZGFuaWlsMTk5MzpEYW5paWwxOTkzQA==")
+                .get("http://localhost:4111/api/v1/customer/profile")
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body("name", Matchers.equalTo("Daniil Daniil"));
     }
 }
